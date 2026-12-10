@@ -1,29 +1,6 @@
 /**
- * Site content — edit this file (and `src/data/posts.ts` for blog posts)
- * to update everything shown on the site.
+ * Site content — edit this file to update everything shown on the site.
  */
-
-export type SummaryItem = {
-  id: string;
-  parts: Array<
-    | { type: "text"; value: string }
-    | { type: "link"; value: string; href: string; favicon?: string }
-  >;
-};
-
-export type Project = {
-  id: string;
-  name: string;
-  description: string;
-  href: string;
-  favicon: string;
-};
-
-export type SocialLink = {
-  id: "email" | "x" | "instagram" | "github" | "linkedin";
-  label: string;
-  href: string;
-};
 
 export const siteConfig = {
   name: "Roubal Sehgal",
@@ -36,7 +13,7 @@ export const siteConfig = {
     latitude: 28.4595,
     longitude: 77.0266,
   },
-  email: "hello@roubalsehgal.com",
+  email: "hi@roubalsehgal.com",
   portrait: "/portrait.jpg",
   url: "https://roubalsehgal.com",
   social: {
@@ -45,150 +22,101 @@ export const siteConfig = {
     linkedin: "https://www.linkedin.com/in/roubalsehgal/",
     instagram: "https://www.instagram.com/roubalsehgal/",
   },
-  blog: {
-    title: "Blog",
-    description:
-      "Notes on shipping products, Android, backend systems, and building on the side. Dummy posts for now — real ones coming later.",
-  },
 } as const;
 
-export const navLinks = [
-  { label: "Home", href: "/" },
-  { label: "Blog", href: "/blog" },
-] as const;
+export type ProfileSocial = {
+  id: "x" | "github" | "linkedin" | "instagram" | "email";
+  label: string;
+  href: string;
+  /** Shown after the dash, e.g. "~10k followers" or a handle. */
+  meta: string;
+};
 
-export const intro =
-  "hey, i'm Roubal. I build products that ship — from Android apps used by millions of travelers to distributed systems and indie tools for founders and teams.";
+export type ProductStatus = "live" | "building" | "acquired";
 
-export const summaryItems: SummaryItem[] = [
-  {
-    id: "mmt",
-    parts: [
-      { type: "text", value: "Senior Software Engineer II at " },
-      {
-        type: "link",
-        value: "MakeMyTrip",
-        href: "https://www.makemytrip.com",
-        favicon: "makemytrip.com",
-      },
-    ],
-  },
-  {
-    id: "stack",
-    parts: [
-      {
-        type: "text",
-        value:
-          "Ship Android apps and distributed systems for travel at scale, and build indie tools for founders and teams.",
-      },
-    ],
-  },
-  {
-    id: "indie",
-    parts: [
-      { type: "text", value: "Building " },
-      {
-        type: "link",
-        value: "LaunchBoard",
-        href: "https://launchboard.dev",
-        favicon: "launchboard.dev",
-      },
-      { type: "text", value: ", " },
-      {
-        type: "link",
-        value: "DevRel Jobs",
-        href: "https://devreljobs.com",
-        favicon: "devreljobs.com",
-      },
-      { type: "text", value: ", and " },
-      {
-        type: "link",
-        value: "SEO Rabbit",
-        href: "https://tryseorabbit.com",
-        favicon: "tryseorabbit.com",
-      },
-      { type: "text", value: " on the side" },
-    ],
-  },
-  {
-    id: "focus",
-    parts: [
-      {
-        type: "text",
-        value:
-          "Care about clean architecture, product taste, and tools that create real leverage",
-      },
-    ],
-  },
+export type Product = {
+  id: string;
+  name: string;
+  href: string;
+  /** Domain used for the label and to fetch the icon. */
+  domain: string;
+  /** Optional local icon in /public; falls back to the site's favicon. */
+  icon?: string;
+  status: ProductStatus;
+};
+
+export const profile = {
+  name: siteConfig.name,
+  role: "Android & Backend Engineer",
+  headline: ["Hi, I’m Roubal"],
+  tagline:
+    "Software Engineer & Content Creator",
+  about: [
+    " - Senior Software Engineer II at [[MakeMyTrip]]",
+    " - I work at the Intersection of Backend Systems and Infra.",
+    " - Experienced in building Android Mobile Apps.",
+  ],
+  links: {
+    MakeMyTrip: "https://www.makemytrip.com",
+    LaunchBoard: "https://launchboard.dev",
+    "DevRel Jobs": "https://devreljobs.com",
+    X: siteConfig.social.x,
+    GitHub: siteConfig.social.github,
+  } as Record<string, string>,
+};
+
+export const profileSocials: ProfileSocial[] = [
+  { id: "x", label: "Twitter/X", href: siteConfig.social.x, meta: "@roubalsehgal" },
+  { id: "linkedin", label: "LinkedIn", href: siteConfig.social.linkedin, meta: "@roubalsehgal" },
+  { id: "github", label: "GitHub", href: siteConfig.social.github, meta: "@roubalsehgal" },
+  { id: "instagram", label: "Instagram", href: siteConfig.social.instagram, meta: "@roubalsehgal" },
+  { id: "email", label: "Email", href: `mailto:${siteConfig.email}`, meta: siteConfig.email },
 ];
 
-export const projects: Project[] = [
-  {
-    id: "launchboard",
-    name: "LaunchBoard",
-    description:
-      "Launch and grow SaaS products with streaks, support, and launch credits.",
-    href: "https://launchboard.dev",
-    favicon: "launchboard.dev",
-  },
-  {
-    id: "devrel-jobs",
-    name: "DevRel Jobs",
-    description:
-      "A focused job board for DevRel, advocacy, and developer marketing roles.",
-    href: "https://devreljobs.com",
-    favicon: "devreljobs.com",
-  },
-  {
-    id: "seo-rabbit",
-    name: "SEO Rabbit",
-    description:
-      "Lightweight SEO workflows for founders who want clearer organic growth.",
-    href: "https://tryseorabbit.com",
-    favicon: "tryseorabbit.com",
-  },
-  {
-    id: "spendai",
-    name: "SpendAI",
-    description:
-      "Android expense tracking with a clean, product-first mobile experience.",
-    href: "https://spendai.in",
-    favicon: "spendai.in",
-  },
+export const products: Product[] = [
+  { id: "launchboard", name: "LaunchBoard", href: "https://launchboard.dev", domain: "launchboard.dev", status: "live" },
+  { id: "devrel-jobs", name: "DevRel Jobs", href: "https://devreljobs.com", domain: "devreljobs.com", status: "live" },
+  { id: "spendai", name: "SpendAI", href: "https://spendai.in", domain: "spendai.in", status: "live" },
+  { id: "dailymacapps", name: "Daily Mac Apps", href: "https://dailymacapps.com", domain: "launchboard.dev", status: "live" },
 ];
 
-export const socialLinks: SocialLink[] = [
+/** Section headings on the homepage. */
+export const sectionLabels = {
+  about: "About",
+  socials: "Socials",
+  products: "Products",
+  writing: "Writing",
+};
+
+/** Optional line under the product list. Set to "" to hide. */
+export const productsFootnote = "Older experiments live on GitHub";
+
+export type WritingPlatform = "medium" | "x" | "linkedin" | "substack" | "other";
+
+export type WritingLink = {
+  title: string;
+  /** Full URL of the post on Medium, X, LinkedIn, etc. */
+  href: string;
+  platform: WritingPlatform;
+  /** Optional, shown in small grey text, e.g. "Mar 2025". */
+  date?: string;
+};
+
+/**
+ * Posts you've published elsewhere. Add one entry per post; newest first.
+ * Replace these examples with your real links.
+ */
+export const writing: WritingLink[] = [
   {
-    id: "email",
-    label: "Email",
-    href: `mailto:${siteConfig.email}`,
+    title: "Adopting Jetpack Compose in a production Android app",
+    href: "https://medium.com/",
+    platform: "medium",
+    date: "Mar 2025",
   },
   {
-    id: "x",
-    label: "X",
+    title: "What winning a GenAI hackathon taught me about shipping",
     href: siteConfig.social.x,
-  },
-  {
-    id: "instagram",
-    label: "Instagram",
-    href: siteConfig.social.instagram,
-  },
-  {
-    id: "github",
-    label: "GitHub",
-    href: siteConfig.social.github,
-  },
-  {
-    id: "linkedin",
-    label: "LinkedIn",
-    href: siteConfig.social.linkedin,
+    platform: "x",
+    date: "Nov 2024",
   },
 ];
-
-export const footerLinks = [
-  { label: "Email", href: `mailto:${siteConfig.email}`, external: false },
-  { label: "X", href: siteConfig.social.x, external: true },
-  { label: "GitHub", href: siteConfig.social.github, external: true },
-  { label: "LinkedIn", href: siteConfig.social.linkedin, external: true },
-  { label: "Blog", href: "/blog", external: false },
-] as const;
