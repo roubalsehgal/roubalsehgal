@@ -60,7 +60,7 @@
     "about ."
     "socials products";
   column-gap: 144px;
-  row-gap: 24px;
+  row-gap: 64px;
   padding: 32px 0 28px;
   border-top: 1px solid var(--line);
 }
@@ -260,32 +260,8 @@ a.hl:hover {
   color: var(--muted);
 }
 
-.sep {
-  margin: 0 9px;
-}
-
-.dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  margin-right: 8px;
-}
-
-.dotLive {
-  background: #22c55e;
-}
-
-.dotBuilding {
-  background: #f59e0b;
-}
-
-.dotAcquired {
-  background: #8b5cf6;
-}
-
 /* writing */
 
-/* Heading on the left, posts in a row beside it, to stay compact. */
 .writingRow {
   padding: 22px 0 20px;
   border-top: 1px solid var(--line);
@@ -295,14 +271,14 @@ a.hl:hover {
   margin-bottom: 8px;
 }
 
-/* Posts sit side by side, up to three per row. */
+/* Same two columns as .grid, so the second post lines up with Products. */
 .writing {
   list-style: none;
   margin: 2px 0 0;
   padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px 56px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px 144px;
 }
 
 .post {
@@ -324,6 +300,26 @@ a.hl:hover {
 
 .post:hover .postTitle {
   text-decoration-color: #cfcbc2;
+}
+
+/* Appears on hover. Absolute, so it never shifts or wraps the title. */
+.postArrow {
+  /* inline: stay at the end of the title (Tailwind makes svgs block). */
+  display: inline;
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  margin: 3px 0 0 5px;
+  color: var(--muted);
+  opacity: 0;
+  transform: translate(-4px, 4px);
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+.post:hover .postArrow,
+.post:focus-visible .postArrow {
+  opacity: 1;
+  transform: none;
 }
 
 .postMeta {
@@ -372,7 +368,7 @@ a.hl:hover {
 
   .grid {
     padding: 16px 0 14px;
-    row-gap: 10px;
+    row-gap: 32px;
   }
 
   .body {
@@ -455,7 +451,7 @@ a.hl:hover {
       "about"
       "socials"
       "products";
-    gap: 32px;
+    gap: 44px;
     padding: 28px 0 32px;
   }
 
@@ -464,7 +460,7 @@ a.hl:hover {
   }
 
   .writing {
-    flex-direction: column;
+    grid-template-columns: 1fr;
   }
 
 }

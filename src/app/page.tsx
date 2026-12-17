@@ -10,6 +10,7 @@ import {
   FaRegFileLines,
   FaXTwitter,
 } from "react-icons/fa6";
+import { FiArrowUpRight } from "react-icons/fi";
 import { SiSubstack } from "react-icons/si";
 
 import { rise, SiteChrome, type StyleVars } from "@/components/site-chrome";
@@ -21,7 +22,6 @@ import {
   sectionLabels,
   siteConfig,
   writing,
-  type ProductStatus,
   type ProfileSocial,
   type WritingPlatform,
 } from "@/data/site";
@@ -46,18 +46,6 @@ const platformInfo: Record<WritingPlatform, { Icon: IconType; label: string }> =
   linkedin: { Icon: FaLinkedinIn, label: "LinkedIn" },
   substack: { Icon: SiSubstack, label: "Substack" },
   other: { Icon: FaRegFileLines, label: "Article" },
-};
-
-const statusLabel: Record<ProductStatus, string> = {
-  live: "Live",
-  building: "Building",
-  acquired: "Acquired",
-};
-
-const statusClass: Record<ProductStatus, string> = {
-  live: styles.dotLive,
-  building: styles.dotBuilding,
-  acquired: styles.dotAcquired,
 };
 
 /** Renders text, turning [[word]] into a highlight (linked if a URL exists). */
@@ -188,12 +176,7 @@ export default function Home() {
                   />
                   <span className={styles.productText}>
                     <span className={styles.productName}>{p.name}</span>
-                    <span className={styles.productMeta}>
-                      {p.domain}
-                      <span className={styles.sep}>•</span>
-                      <span className={`${styles.dot} ${statusClass[p.status]}`} />
-                      {statusLabel[p.status]}
-                    </span>
+                    <span className={styles.productMeta}>{p.domain}</span>
                   </span>
                 </a>
               </li>
@@ -222,7 +205,10 @@ export default function Home() {
                     rel="noopener noreferrer"
                     className={styles.post}
                   >
-                    <span className={styles.postTitle}>{w.title}</span>
+                    <span className={styles.postTitle}>
+                      {w.title}
+                      <FiArrowUpRight className={styles.postArrow} aria-hidden />
+                    </span>
                     <span className={styles.postMeta}>
                       <Icon aria-hidden />
                       {label}

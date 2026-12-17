@@ -32,8 +32,6 @@ export type ProfileSocial = {
   meta: string;
 };
 
-export type ProductStatus = "live" | "building" | "acquired";
-
 export type Product = {
   id: string;
   name: string;
@@ -42,7 +40,6 @@ export type Product = {
   domain: string;
   /** Optional local icon in /public; falls back to the site's favicon. */
   icon?: string;
-  status: ProductStatus;
 };
 
 export const profile = {
@@ -74,10 +71,10 @@ export const profileSocials: ProfileSocial[] = [
 ];
 
 export const products: Product[] = [
-  { id: "launchboard", name: "LaunchBoard", href: "https://launchboard.dev", domain: "launchboard.dev", status: "live" },
-  { id: "devrel-jobs", name: "DevRel Jobs", href: "https://devreljobs.com", domain: "devreljobs.com", status: "live" },
-  { id: "spendai", name: "SpendAI", href: "https://spendai.in", domain: "spendai.in", status: "live" },
-  { id: "dailymacapps", name: "Daily Mac Apps", href: "https://dailymacapps.com", domain: "launchboard.dev", status: "live" },
+  { id: "launchboard", name: "LaunchBoard", href: "https://launchboard.dev", domain: "launchboard.dev" },
+  { id: "devrel-jobs", name: "DevRel Jobs", href: "https://devreljobs.com", domain: "devreljobs.com" },
+  { id: "spendai", name: "SpendAI", href: "https://spendai.in", domain: "spendai.in" },
+  { id: "dailymacapps", name: "Daily Mac Apps", href: "https://dailymacapps.com", domain: "launchboard.dev" },
 ];
 
 /** Section headings on the homepage. */
